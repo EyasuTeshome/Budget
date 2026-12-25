@@ -1,0 +1,22 @@
+{
+  "name": "layover-pwa",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Layover — an offline-first, one-handed mobile transit-line puzzle roguelike PWA.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 4173",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "generate-map": "npx tsx scripts/generate-map.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3",
+    "vite": "^6.2.0",
+    "vitest": "^3.0.7"
+  }
+}

@@ -1,0 +1,79 @@
+[
+  {
+    "id": "terminal-hop",
+    "name": "Terminal Hop",
+    "grid": {
+      "cols": 6,
+      "rows": 9
+    },
+    "budgetTokens": 10,
+    "quotaPassengers": 16,
+    "stations": [
+      { "id": "T1", "name": "North Concourse", "x": 2, "y": 1, "shape": "circle" },
+      { "id": "T2", "name": "Skybridge", "x": 4, "y": 2, "shape": "triangle" },
+      { "id": "T3", "name": "Gate West", "x": 1, "y": 4, "shape": "square" },
+      { "id": "T4", "name": "Central Plaza", "x": 3, "y": 4, "shape": "diamond" },
+      { "id": "T5", "name": "Customs Pier", "x": 4, "y": 6, "shape": "hex" },
+      { "id": "T6", "name": "South Apron", "x": 2, "y": 7, "shape": "star" }
+    ],
+    "lines": [
+      { "id": "line-a", "color": "#D94336", "waypoints": ["T1", "T4"] },
+      { "id": "line-b", "color": "#1F64C8", "waypoints": [] }
+    ],
+    "weatherPool": ["clear", "fog"]
+  },
+  {
+    "id": "harbor-loop",
+    "name": "Harbor Loop",
+    "grid": {
+      "cols": 7,
+      "rows": 10
+    },
+    "budgetTokens": 14,
+    "quotaPassengers": 22,
+    "stations": [
+      { "id": "H1", "name": "Lighthouse Point", "x": 3, "y": 1, "shape": "star" },
+      { "id": "H2", "name": "Drydock North", "x": 1, "y": 3, "shape": "square" },
+      { "id": "H3", "name": "Ferry Basin", "x": 5, "y": 2, "shape": "triangle" },
+      { "id": "H4", "name": "Old Wharf", "x": 3, "y": 4, "shape": "circle" },
+      { "id": "H5", "name": "Canal Lock", "x": 1, "y": 6, "shape": "diamond" },
+      { "id": "H6", "name": "Quay Market", "x": 5, "y": 5, "shape": "hex" },
+      { "id": "H7", "name": "Slipway East", "x": 4, "y": 7, "shape": "triangle" },
+      { "id": "H8", "name": "Breakwater", "x": 2, "y": 8, "shape": "circle" }
+    ],
+    "lines": [
+      { "id": "line-a", "color": "#D94336", "waypoints": ["H1", "H4"] },
+      { "id": "line-b", "color": "#1F64C8", "waypoints": ["H4", "H6"] },
+      { "id": "line-c", "color": "#0E8A6E", "waypoints": [] }
+    ],
+    "weatherPool": ["clear", "rain", "fog"]
+  },
+  {
+    "id": "night-relay",
+    "name": "Night Relay",
+    "grid": {
+      "cols": 7,
+      "rows": 11
+    },
+    "budgetTokens": 18,
+    "quotaPassengers": 28,
+    "stations": [
+      { "id": "N1", "name": "Signal North", "x": 1, "y": 1, "shape": "circle" },
+      { "id": "N2", "name": "Freight Yard", "x": 5, "y": 1, "shape": "square" },
+      { "id": "N3", "name": "Switchback", "x": 3, "y": 3, "shape": "diamond" },
+      { "id": "N4", "name": "West Viaduct", "x": 1, "y": 4, "shape": "triangle" },
+      { "id": "N5", "name": "East Arcade", "x": 5, "y": 4, "shape": "hex" },
+      { "id": "N6", "name": "Union Transfer", "x": 3, "y": 5, "shape": "star" },
+      { "id": "N7", "name": "Midtown Siding", "x": 1, "y": 7, "shape": "hex" },
+      { "id": "N8", "name": "Clocktower", "x": 5, "y": 7, "shape": "circle" },
+      { "id": "N9", "name": "Mail Depot", "x": 3, "y": 8, "shape": "triangle" },
+      { "id": "N10", "name": "Red-Eye Terminus", "x": 3, "y": 10, "shape": "square" }
+    ],
+    "lines": [
+      { "id": "line-a", "color": "#D94336", "waypoints": ["N3", "N6"] },
+      { "id": "line-b", "color": "#1F64C8", "waypoints": ["N6", "N9"] },
+      { "id": "line-c", "color": "#0E8A6E", "waypoints": [] }
+    ],
+    "weatherPool": ["fog", "rain", "clear"]
+  }
+]
