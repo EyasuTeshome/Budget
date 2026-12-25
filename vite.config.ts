@@ -1,32 +1,61 @@
-import { defineConfig } from 'vite';
-import react from '@vitejs/plugin-react';
-import { VitePWA } from 'vite-plugin-pwa';
+import { defineConfig, type Plugin } from 'vite';
+import fs from 'node:fs';
+import path from 'node:path';
 
-// https://vite.dev/config/
+/**
+ * Injects the exact list of Vite-emitted production assets into dist/sw.js
+ * so the service worker precaches every JS/CSS/icon/manifest file with zero
+ * broken cache entries during offline reload.
+ */
+function injectServiceWorkerPrecache(): Plugin {
+  return {
+    name: 'layover-sw-precache',
+    apply: 'build',
+    closeBundle() {
+      const distDir = path.resolve(__dirname, 'dist');
+      const swPath = path.join(distDir, 'sw.js');
+      if (!fs.existsSync(swPath)) return;
+
+      const collected: string[] = ['./', './index.html', './manifest.webmanifest'];
+
+      const walk = (dir: string, relBase = '') => {
+        for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+          const full = path.join(dir, entry.name);
+          const rel = relBase ? `${relBase}/${entry.name}` : entry.name;
+          if (entry.isDirectory()) {
+            walk(full, rel);
+          } else if (
+            entry.name !== 'sw.js' &&
+            !entry.name.endsWith('.map') &&
+            entry.name !== 'index.html' &&
+            entry.name !== 'manifest.webmanifest'
+          ) {
+            collected.push(`./${rel}`);
+          }
+        }
+      };
+
+      walk(distDir);
+
+      const unique = Array.from(new Set(collected)).sort();
+      const swSource = fs.readFileSync(swPath, 'utf8');
+      const replaced = swSource.replace(
+        /\/\*__PRECACHE_START__\*\/[\s\S]*?\/\*__PRECACHE_END__\*\//,
+        `/*__PRECACHE_START__*/\n${unique.map((u) => `  '${u}',`).join('\n')}\n  /*__PRECACHE_END__*/`
+      );
+      fs.writeFileSync(swPath, replaced, 'utf8');
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [
-    react(),
-    VitePWA({
-      registerType: 'autoUpdate',
-      includeAssets: ['apple-touch-icon.png'],
-      manifest: {
-        name: 'Budget Planner',
-        short_name: 'Budget',
-        description: 'Track spending, plan budgets, manage accounts and subscriptions.',
-        theme_color: '#fbf6ea',
-        background_color: '#fbf6ea',
-        display: 'standalone',
-        orientation: 'portrait',
-        start_url: '/',
-        icons: [
-          { src: '/pwa-192.png', sizes: '192x192', type: 'image/png' },
-          { src: '/pwa-512.png', sizes: '512x512', type: 'image/png' },
-          { src: '/pwa-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
-        ],
-      },
-      workbox: {
-        globPatterns: ['**/*.{js,css,html,png,svg,ico}'],
-      },
-    }),
-  ],
+  base: './',
+  publicDir: 'public',
+  plugins: [injectServiceWorkerPrecache()],
+  build: {
+    outDir: 'dist',
+    emptyOutDir: true,
+    sourcemap: false,
+    target: 'es2022',
+  },
 });
